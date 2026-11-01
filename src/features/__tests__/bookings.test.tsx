@@ -189,16 +189,16 @@ describe('the booking detail layout', () => {
     const BOOKING_ID = BK.frecciarossaRomFlr;
     await bookingsRepo.patch(BOOKING_ID, {
       passengers: [
-        { name: 'Alex Henson', coach: '5', seat: '74' },
-        { name: 'Erfinna', coach: '5', seat: '73' },
+        { name: 'Alex Carter', coach: '5', seat: '74' },
+        { name: 'Jamie Lin', coach: '5', seat: '73' },
       ],
     });
     renderAt(`/t/${TRIP}/bookings/${BOOKING_ID}`);
     await screen.findByRole('heading', { name: 'Rome → Florence' });
 
-    expect(screen.getByText('Alex Henson')).toBeInTheDocument();
+    expect(screen.getByText('Alex Carter')).toBeInTheDocument();
     expect(screen.getByText('Coach 5 · Seat 74')).toBeInTheDocument();
-    expect(screen.getByText('Erfinna')).toBeInTheDocument();
+    expect(screen.getByText('Jamie Lin')).toBeInTheDocument();
     expect(screen.getByText('Coach 5 · Seat 73')).toBeInTheDocument();
   });
 

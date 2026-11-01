@@ -783,13 +783,13 @@ describe('passengers on a booking', () => {
 
   it('shows a passenger’s coach and seat on the booking detail', async () => {
     await bookingsRepo.patch(BOOKING_ID, {
-      passengers: [{ name: 'Alex Henson', coach: '5', seat: '74' }],
+      passengers: [{ name: 'Alex Carter', coach: '5', seat: '74' }],
     });
 
     renderAt(`/t/${TRIP}/bookings/${BOOKING_ID}`);
     await screen.findByRole('heading', { name: 'Basel → Paris' });
 
-    expect(screen.getByText('Alex Henson')).toBeInTheDocument();
+    expect(screen.getByText('Alex Carter')).toBeInTheDocument();
     expect(screen.getByText('Coach 5 · Seat 74')).toBeInTheDocument();
   });
 });

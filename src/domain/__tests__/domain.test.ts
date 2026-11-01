@@ -295,13 +295,13 @@ describe('schemas', () => {
     const withExtras = makeBundle({
       ...validBundle,
       trip: makeTrip({
-        travellerNames: ['Alex Henson', 'Sam Henson'],
+        travellerNames: ['Alex Carter', 'Jamie Carter'],
         essentials: [{ id: 'ess-1', label: 'Embassy', value: '+61 2 6261 9111', kind: 'phone' }],
       }),
       bookings: [
         makeBooking({
           date: '2026-09-26',
-          passengers: [{ name: 'Alex Henson', coach: '5', seat: '74' }],
+          passengers: [{ name: 'Alex Carter', coach: '5', seat: '74' }],
         }),
       ],
     });

@@ -149,10 +149,10 @@ describe('import and export', () => {
   it('keeps a booking’s passengers and a trip’s essentials through a round trip', async () => {
     await importTrip(europe2026, { mode: 'replace' });
     await bookingsRepo.patch('bk-rail-bsl-par', {
-      passengers: [{ name: 'Alex Henson', coach: '5', seat: '74', ticketNumber: 'TGV-9921' }],
+      passengers: [{ name: 'Alex Carter', coach: '5', seat: '74', ticketNumber: 'TGV-9921' }],
     });
     await tripsRepo.patch(TRIP_ID, {
-      travellerNames: ['Alex Henson', 'Sam Henson'],
+      travellerNames: ['Alex Carter', 'Jamie Carter'],
       essentials: [
         { id: 'ess-1', label: 'Travel insurer', value: '+61 2 5550 1234', kind: 'phone' },
       ],
@@ -164,9 +164,9 @@ describe('import and export', () => {
 
     const restored = await loadTripBundle(TRIP_ID);
     expect(restored?.bookings.find((b) => b.id === 'bk-rail-bsl-par')?.passengers).toEqual([
-      { name: 'Alex Henson', coach: '5', seat: '74', ticketNumber: 'TGV-9921' },
+      { name: 'Alex Carter', coach: '5', seat: '74', ticketNumber: 'TGV-9921' },
     ]);
-    expect(restored?.trip.travellerNames).toEqual(['Alex Henson', 'Sam Henson']);
+    expect(restored?.trip.travellerNames).toEqual(['Alex Carter', 'Jamie Carter']);
     expect(restored?.trip.essentials).toEqual([
       { id: 'ess-1', label: 'Travel insurer', value: '+61 2 5550 1234', kind: 'phone' },
     ]);
