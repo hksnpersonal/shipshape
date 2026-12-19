@@ -4,7 +4,7 @@ on:
   push:
   pull_request:
   schedule:
-    - cron: "0 20 * * 0" # Mon 6-7am Sydney
+    - cron: '0 20 * * 0' # Mon 6-7am Sydney
 permissions:
   contents: read
 jobs:
